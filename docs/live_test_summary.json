@@ -1,0 +1,116 @@
+{
+  "workflow_id": "live-20261225T220045-8bc3a0",
+  "source_telemetry_sha256": "16cb62e95b9f9acf7987e6fb144729f9a9fa87e14914f4295eff03bb37f50c07",
+  "status": "complete",
+  "duration_seconds": 130.776,
+  "committed_stages": 6,
+  "financial_checks_passed": 31,
+  "financial_checks_total": 31,
+  "manual_launches": 1,
+  "mock_providers_used": false,
+  "cross_model_review_accepted": false,
+  "models_attempted": [
+    "qwen2.5:3b",
+    "llama3.2:3b"
+  ],
+  "gpu": {
+    "peak_sampled_temperature_c": 42.0,
+    "peak_sampled_utilization_percent": 95.0,
+    "peak_sampled_power_w": 154.21,
+    "peak_sampled_memory_used_mib": 4207.0,
+    "temperature_cutoff_c": 85
+  },
+  "model_review": {
+    "draft": {
+      "attempts": [
+        {
+          "completion_tokens": 108,
+          "elapsed_ms": 84383.73,
+          "kind": "ollama-local",
+          "prompt_tokens": 394,
+          "provider": "qwen2.5:3b",
+          "status": "accepted"
+        }
+      ],
+      "different_from_draft": null,
+      "kind": "ollama-local",
+      "output": {
+        "findings": [
+          {
+            "direction": "higher",
+            "metric": "cumulative_return"
+          },
+          {
+            "direction": "lower",
+            "metric": "annualized_volatility"
+          },
+          {
+            "direction": "higher",
+            "metric": "annualized_sharpe"
+          }
+        ],
+        "limitations": [
+          "costs_excluded",
+          "risk_free_assumption",
+          "short_sample",
+          "synthetic_data"
+        ]
+      },
+      "provider": "qwen2.5:3b"
+    },
+    "mode": "ollama",
+    "numerical_calculations": "Python; no model-generated numeric values",
+    "review": {
+      "attempts": [
+        {
+          "elapsed_ms": 41461.94,
+          "error": "Direction inconsistent with verified evidence: cumulative_return",
+          "kind": "ollama-local",
+          "provider": "llama3.2:3b",
+          "status": "rejected"
+        },
+        {
+          "completion_tokens": 106,
+          "elapsed_ms": 3800.04,
+          "kind": "ollama-local",
+          "prompt_tokens": 429,
+          "provider": "qwen2.5:3b",
+          "status": "accepted"
+        }
+      ],
+      "different_from_draft": false,
+      "kind": "ollama-local",
+      "output": {
+        "findings": [
+          {
+            "direction": "higher",
+            "metric": "cumulative_return"
+          },
+          {
+            "direction": "lower",
+            "metric": "annualized_volatility"
+          },
+          {
+            "direction": "higher",
+            "metric": "annualized_sharpe"
+          }
+        ],
+        "limitations": [
+          "costs_excluded",
+          "risk_free_assumption",
+          "short_sample",
+          "synthetic_data"
+        ]
+      },
+      "provider": "qwen2.5:3b"
+    }
+  },
+  "limitations": [
+    "Synthetic portfolio data; no real trading or investment recommendation.",
+    "Single manually launched local test; no cloud trigger or autonomous remote invocation tested.",
+    "The Llama review attempt was rejected; both accepted findings and replacement review came from Qwen.",
+    "Automatic fallback to a valid provider was demonstrated, but successful independent cross-model review was not.",
+    "GPU telemetry is sampled; brief transients may not be captured.",
+    "No paid API used; hardware power and download bandwidth not included in direct API cost."
+  ]
+}
